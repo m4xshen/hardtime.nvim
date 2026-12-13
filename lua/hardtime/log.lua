@@ -76,10 +76,13 @@ local log = {}
 
 local unpack = unpack or table.unpack
 
+-- vim.F.if_nil is deprecated and will be removed in Nvim 0.15
+local if_nil = vim.nonnil or vim.F.if_nil
+
 log.new = function(config, standalone)
    config = vim.tbl_deep_extend("force", default_config, config)
 
-   local outfile = vim.F.if_nil(
+   local outfile = if_nil(
       config.outfile,
       string.format(
          "%s/%s.log",
